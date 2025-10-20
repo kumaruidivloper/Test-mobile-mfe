@@ -1,6 +1,6 @@
-import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { NgModule, provideBrowserGlobalErrorListeners, DoBootstrap, Injector } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-
+import { createCustomElement } from '@angular/elements';
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
 
@@ -15,6 +15,13 @@ import { App } from './app';
   providers: [
     provideBrowserGlobalErrorListeners()
   ],
-  bootstrap: [App]
+  bootstrap: []
 })
-export class AppModule { }
+export class AppModule implements DoBootstrap { 
+  constructor(private injector: Injector) {}
+
+  ngDoBootstrap() {
+    const el = createCustomElement(App, { injector: this.injector });
+    customElements.define('mfe-widget', el);
+  }
+}
