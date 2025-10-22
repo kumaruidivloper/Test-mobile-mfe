@@ -1,5 +1,7 @@
 <div style="border:1px solid gray; padding:10px;">
       <h3>MFE Component</h3>
-      <p>Received: {{ message }}</p>
+      <p>Received From : {{ from() }}</p>
+      <p>Received Message: {{ message() }}</p>
+      <p>Received Time: {{ time() | date:'medium' }}</p>
       <button (click)="sendToHost()">Send Hello to Host</button>
     </div>
